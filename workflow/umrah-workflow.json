@@ -1,0 +1,2061 @@
+{
+  "name": "Umrah WhatsApp Sales Assistant",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Part 2 — الـ AI Agent والرد\n**إسراء**\n\n- AI Agent\n- Groq Chat Model\n- Simple Memory\n- Structured Output Parser",
+        "height": 896,
+        "width": 752,
+        "color": 2
+      },
+      "id": "ad70f6b5-db07-4348-8a3e-cdabd47ae6ee",
+      "name": "Part 2 — إسراء",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1536,
+        464
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Part 3 — قاعدة المعرفة (RAG)\n**مكاريوس**\n\n- Upload Knowledge Base\n- Simple Vector Store (Insert)\n- Default Data Loader\n- Split Into Chunks\n- Embeddings (Gemini)",
+        "height": 656,
+        "width": 1056,
+        "color": 3
+      },
+      "id": "37116167-a2c7-4dce-827b-7ae60da66cd3",
+      "name": "Part 3 — مكاريوس",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -256,
+        592
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Part 4 — الشيت والتصنيف والحجز\n**حمزة**\n\n- Get Lead Row\n- Save Lead\n- Classification Not Empty?\n- Update Classification\n- Is Confirmed?\n- Save Confirmed Booking",
+        "height": 800,
+        "width": 1600,
+        "color": 4
+      },
+      "id": "6133d284-292c-4bb5-8385-c7d84b19be5a",
+      "name": "Part 4 — حمزة",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2288,
+        -48
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Part 5 — المتابعة اليومية\n**Steven**\n\n- Schedule Trigger (10:00 Riyadh)\n- Get All Leads\n- Decide Action\n- Switch Action\n- Mark Reminder Sent\n- Close Lead",
+        "height": 544,
+        "width": 1472,
+        "color": 5
+      },
+      "id": "0c046227-7d8b-4701-a175-3a4e6e0a57b0",
+      "name": "Part 5 — حمزة",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -272,
+        -240
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Part 6 — التحويل لموظف\n**ستيفن**\n\n- Check Handoff Status\n- Handed Off?\n- Email Handed-off Message\n- Handoff?\n- Email Handoff Alert\n- Update to Handed Off",
+        "height": 256,
+        "width": 1136,
+        "color": 6
+      },
+      "id": "e01433fe-5a69-4b07-b775-3c3b7311f7e0",
+      "name": "Part 6 — ستيفن",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1536,
+        208
+      ]
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_SPREADSHEET_ID",
+          "mode": "list",
+          "cachedResultName": "Umrah_Leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_SPREADSHEET_ID/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 489446099,
+          "mode": "list",
+          "cachedResultName": "Umrah_Leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_SPREADSHEET_ID/edit#gid=489446099"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "phone",
+              "lookupValue": "={{ $('Merge burst1').first().json.phone }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "3eec30ed-a4ad-4773-ae5d-be03e0251920",
+      "name": "Check Handoff Status1",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1104,
+        384
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "99eadd0b-8508-4748-8442-cc32f23ad351",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "تحويل لموظف",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "65fe9235-934d-4367-b3a2-e45288cbd8c0",
+      "name": "Handed Off?1",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1296,
+        384
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "YOUR_EMAIL",
+        "subject": "New message from a handed-off customer",
+        "emailType": "text",
+        "message": "=Phone: {{ $('Merge burst1').first().json.phone }}\nMessage: {{ $('Merge burst1').first().json.text }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "61d01889-b976-4c79-8e52-100a5fcea4c5",
+      "name": "Email Handed-off Message1",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1856,
+        288
+      ],
+      "webhookId": "6e46ed75-fbc5-4976-9c7c-7b720bdbf39f"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "6d88e927-007b-4dbb-8045-e3e2d07630da",
+              "leftValue": "={{ $json.output.handoff }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "5d088263-cc41-48a8-9d03-a16b18de4eaf",
+      "name": "Handoff?1",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        2352,
+        512
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "YOUR_EMAIL",
+        "subject": "=Customer needs a human: {{ $('Merge burst1').first().json.phone }}",
+        "emailType": "text",
+        "message": "=Phone: {{ $('Merge burst1').first().json.phone }}\nReason: {{$('AI Agent1').first().json.output.handoff_reason }}\nSummary: {{ $('AI Agent1').first().json.output.summary }}\nLast message: {{ $('Merge burst1').first().json.text }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "b24b7fe0-8585-4d96-bc6c-8f4d7432ecc9",
+      "name": "Email Handoff Alert1",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        2560,
+        272
+      ],
+      "webhookId": "d6d65685-ffd8-4773-9b33-56846ad29202"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_SPREADSHEET_ID",
+          "mode": "list",
+          "cachedResultName": "Umrah_Leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_SPREADSHEET_ID/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 489446099,
+          "mode": "list",
+          "cachedResultName": "Umrah_Leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_SPREADSHEET_ID/edit#gid=489446099"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "phone": "={{ $('Merge burst1').first().json.phone }}"
+          },
+          "matchingColumns": [
+            "phone"
+          ],
+          "schema": [
+            {
+              "id": "phone",
+              "displayName": "phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "reason",
+              "displayName": "reason",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "last_message_time",
+              "displayName": "last_message_time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "summary",
+              "displayName": "summary",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "reminder_text ",
+              "displayName": "reminder_text ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "reminder_sent ",
+              "displayName": "reminder_sent ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "follow_up_date ",
+              "displayName": "follow_up_date ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "7a7e1206-4fb6-49ae-863b-1fffd9a79d87",
+      "name": "Update to Handed Off1",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        2800,
+        272
+      ]
+    },
+    {
+      "parameters": {
+        "formTitle": "Upload Knowledge Base",
+        "formDescription": "Upload the knowledge base files (.txt, .md, .pdf). You can select several files at once.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "files",
+              "fieldType": "file",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "39371423-13b2-49e6-9928-2c3bb9b97d31",
+      "name": "Upload Knowledge Base1",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [
+        -16,
+        736
+      ],
+      "webhookId": "a5425865-b3b0-4800-ab11-2242547e973e"
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "memoryKey": "umrah_kb",
+        "clearStore": true
+      },
+      "id": "260a85cf-7367-419f-a0d2-fc1797594901",
+      "name": "Simple Vector Store (Insert)1",
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreInMemory",
+      "typeVersion": 1.2,
+      "position": [
+        288,
+        736
+      ]
+    },
+    {
+      "parameters": {
+        "dataType": "binary",
+        "options": {}
+      },
+      "id": "e27b7b3f-c11c-4612-af50-efb6ac9a33ea",
+      "name": "Default Data Loader1",
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1,
+      "position": [
+        288,
+        944
+      ]
+    },
+    {
+      "parameters": {
+        "chunkSize": 500,
+        "chunkOverlap": 50,
+        "options": {}
+      },
+      "id": "d94b1d1c-ccec-4a91-998c-3847aea59e1e",
+      "name": "Split Into Chunks1",
+      "type": "@n8n/n8n-nodes-langchain.textSplitterRecursiveCharacterTextSplitter",
+      "typeVersion": 1,
+      "position": [
+        288,
+        1120
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "bcdd4685-f308-4a67-a5bb-f328060ef023",
+      "name": "Embeddings (Gemini)1",
+      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        112,
+        944
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 10
+            }
+          ]
+        }
+      },
+      "id": "d89f1cb1-13d9-4d3f-b119-b9cb70d73e7f",
+      "name": "Schedule Trigger (10:00 Riyadh)1",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -224,
+        32
+      ]
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_SPREADSHEET_ID",
+          "mode": "list",
+          "cachedResultName": "Umrah_Leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_SPREADSHEET_ID/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 489446099,
+          "mode": "list",
+          "cachedResultName": "Umrah_Leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_SPREADSHEET_ID/edit#gid=489446099"
+        },
+        "options": {
+          "returnFirstMatch": false
+        }
+      },
+      "id": "0cad8264-153a-4324-91bc-183c1fd50038",
+      "name": "Get All Leads1",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        0,
+        32
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Part 5 / step 3 - who gets a reminder today, and who gets closed.\n// Set DAY_OFFSET to 1 or 2 to simulate a later day while testing.\nconst DAY_OFFSET = 0;\nconst CLOSE_AFTER_DAYS = 2;\n\nconst TZ = 'Asia/Riyadh';\nconst DAY = 86400000;\n\nconst fmtDay = (d) =>\n  new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);\n\n// any sheet value -> whole day (ms at UTC midnight), or null\nconst toDay = (v) => {\n  if (v === null || v === undefined) return null;\n  const s = String(v).trim();\n  if (!s) return null;\n  let m = s.match(/^(\\d{4})-(\\d{2})-(\\d{2})/);\n  if (m) return Date.UTC(+m[1], +m[2] - 1, +m[3]);\n  m = s.match(/^(\\d{1,2})\\/(\\d{1,2})\\/(\\d{4})/);\n  if (m) return Date.UTC(+m[3], +m[2] - 1, +m[1]);\n  const d = new Date(s);\n  return isNaN(d.getTime()) ? null : Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());\n};\n\nconst now = new Date(Date.now() + DAY_OFFSET * DAY);\nconst today = toDay(fmtDay(now));\n\nconst MSG_ACTIVE = 'السلام عليكم، حضرتك كنت بتستفسر عن العمرة معانا ولسه ما رديتش، أقدر أساعدك في حاجة؟';\nconst MSG_FOLLOW_DATED = 'السلام عليكم، حضرتك كنت قلتلنا هترد علينا في الموعد ده، تحب نكمّل حجز العمرة؟';\nconst MSG_FOLLOW_OPEN = 'السلام عليكم، هل قررت بخصوص العمرة؟ الدنيا معاك تمام؟';\n\nconst out = [];\n\nfor (const item of $input.all()) {\n  // sheet headers may carry a trailing space, so trim the keys once\n  const raw = item.json || {};\n  const row = {};\n  for (const k of Object.keys(raw)) row[String(k).trim()] = raw[k];\n\n  const phone = String(row.phone ?? '').trim();\n  if (!phone) continue;\n\n  const status = String(row.status ?? '').trim();\n  if (/^(تحويل لموظف|handed ?off)$/i.test(status)) continue;   // handed off to a human -> Part 6 handles it\n  const isActive = /^(active|نشط)$/i.test(status);\n  const isFollow = /^(follow ?up|متابعة)$/i.test(status);\n  if (!isActive && !isFollow) continue;   // Confirmed / Not interested / empty status -> skip\n\n  const followDay = toDay(row.follow_up_date);\n  const lastDay = toDay(row.last_message_time);\n  const sentDay = toDay(row.reminder_sent);\n  const sentRaw = String(row.reminder_sent ?? '').trim();\n\n  let action = '';\n  let reminder_text = '';\n\n  if (!sentRaw) {\n    const due = followDay !== null ? today >= followDay : (lastDay !== null && lastDay < today);\n    if (due) {\n      action = 'reminder';\n      reminder_text = isActive ? MSG_ACTIVE : (followDay !== null ? MSG_FOLLOW_DATED : MSG_FOLLOW_OPEN);\n    }\n  } else if (sentDay !== null && today - sentDay >= CLOSE_AFTER_DAYS * DAY) {\n    if (lastDay !== null && lastDay < sentDay) action = 'close';\n  }\n\n  if (!action) continue;\n\n  out.push({ json: {\n    phone,\n    action,\n    reminder_text,\n    status,\n    follow_up_date: row.follow_up_date ?? '',\n    reminder_sent: sentRaw,\n    last_message_time: row.last_message_time ?? ''\n  }});\n}\n\nreturn out;\n"
+      },
+      "id": "3f49f952-b0dc-4c8e-9015-4279d7ccbffd",
+      "name": "Decide Action1",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        208,
+        32
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 1
+                },
+                "conditions": [
+                  {
+                    "id": "a7a65b7c-4886-4940-83b1-515490b2bde6",
+                    "leftValue": "={{ $json.action }}",
+                    "rightValue": "reminder",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "reminder"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 1
+                },
+                "conditions": [
+                  {
+                    "id": "9da68b09-ca3e-4c7f-90f6-1743e871d1d4",
+                    "leftValue": "={{ $json.action }}",
+                    "rightValue": "close",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "close"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "none"
+        }
+      },
+      "id": "ca6981de-cc34-4a45-9046-75f5fd25c8b5",
+      "name": "Switch Action1",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3,
+      "position": [
+        432,
+        32
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_SPREADSHEET_ID",
+          "mode": "list",
+          "cachedResultName": "Umrah_Leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_SPREADSHEET_ID/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 489446099,
+          "mode": "list",
+          "cachedResultName": "Umrah_Leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_SPREADSHEET_ID/edit#gid=489446099"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "phone": "={{ $json.phone }}",
+            "reminder_text ": "={{ $json.reminder_text }}",
+            "reminder_sent ": "={{ $now.toISO() }}"
+          },
+          "matchingColumns": [
+            "phone"
+          ],
+          "schema": [
+            {
+              "id": "phone",
+              "displayName": "phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "reason",
+              "displayName": "reason",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "last_message_time",
+              "displayName": "last_message_time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "summary",
+              "displayName": "summary",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "reminder_text ",
+              "displayName": "reminder_text ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "reminder_sent ",
+              "displayName": "reminder_sent ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "follow_up_date ",
+              "displayName": "follow_up_date ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "e0763669-76f9-4737-8699-21910763a085",
+      "name": "Mark Reminder Sent1",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        992,
+        -80
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_SPREADSHEET_ID",
+          "mode": "list",
+          "cachedResultName": "Umrah_Leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_SPREADSHEET_ID/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 489446099,
+          "mode": "list",
+          "cachedResultName": "Umrah_Leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_SPREADSHEET_ID/edit#gid=489446099"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "phone": "={{ $json.phone }}",
+            "status": "غير مهتم"
+          },
+          "matchingColumns": [
+            "phone"
+          ],
+          "schema": [
+            {
+              "id": "phone",
+              "displayName": "phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "reason",
+              "displayName": "reason",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "last_message_time",
+              "displayName": "last_message_time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "summary",
+              "displayName": "summary",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "reminder_text ",
+              "displayName": "reminder_text ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "reminder_sent ",
+              "displayName": "reminder_sent ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "follow_up_date ",
+              "displayName": "follow_up_date ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "9388a15d-0201-455f-b28e-71cfd0894b85",
+      "name": "Close Lead1",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        720,
+        144
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Part 1 / step 1 - turn the incoming WhatsApp payload into one clean item.\n// Handles two payload shapes:\n//   1) official WhatsApp Trigger (Meta Cloud API): { metadata, contacts, messages: [...] }\n//   2) Evolution API webhook (if you swap the trigger for a Webhook node): { data: { key, message } }\n// Output: one item per customer phone: { phone, text, message_id, stamp }\n\nconst stampNow = () => String(Date.now());   // milliseconds, stored as text so it fits a text or a number column\n\nconst byPhone = new Map();\n\nfunction addMessage(phone, text, messageId) {\n  const clean = String(text ?? '').trim();\n  if (!clean) return;\n  const key = String(phone);\n  if (!byPhone.has(key)) byPhone.set(key, { phone: key, texts: [], message_id: '', stamp: stampNow() });\n  const entry = byPhone.get(key);\n  entry.texts.push(clean);\n  if (messageId) entry.message_id = String(messageId);   // keep the newest message id of this payload\n}\n\nfor (const item of $input.all()) {\n  const raw = item.json ?? {};\n  const payload = raw.body ?? raw;                       // Webhook node can wrap the JSON body in .body\n\n  // --- Evolution API shape ---\n  const evo = payload.data;\n  if (evo && evo.key && evo.key.remoteJid) {\n    if (evo.key.fromMe === true) continue;                       // never buffer our own outgoing messages\n    const jid = String(evo.key.remoteJid);\n    if (jid.endsWith('@g.us')) continue;                         // ignore group chats\n    const m = evo.message ?? {};\n    const text =\n      m.conversation ??\n      m.extendedTextMessage?.text ??\n      m.imageMessage?.caption ??\n      m.videoMessage?.caption ??\n      m.documentMessage?.caption ??\n      '';\n    addMessage(jid.split('@')[0], text, evo.key.id);\n    continue;\n  }\n\n  // --- Official WhatsApp Trigger shape ---\n  const messages = Array.isArray(payload.messages) ? payload.messages : [];\n  for (const msg of messages) {\n    if (!msg || !msg.from) continue;\n    const text =\n      msg.text?.body ??\n      msg.button?.text ??\n      msg.interactive?.button_reply?.title ??\n      msg.interactive?.list_reply?.title ??\n      msg.image?.caption ??\n      msg.video?.caption ??\n      msg.document?.caption ??\n      '';\n    addMessage(msg.from, text, msg.id);\n  }\n}\n\nreturn [...byPhone.values()].map((e) => ({\n  json: {\n    phone: e.phone,\n    text: e.texts.join('\\n'),\n    message_id: e.message_id || `local-${e.stamp}`,\n    stamp: e.stamp,\n  },\n}));"
+      },
+      "id": "5af0bd9f-267f-4c8e-ac56-5399b1df33fe",
+      "name": "Extract message1",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -80,
+        384
+      ]
+    },
+    {
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "whatsapp_buffer"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "phone": "={{ $json.phone }}",
+            "text": "={{ $json.text }}",
+            "message_id": "={{ $json.message_id }}",
+            "stamp": "={{ $json.stamp }}"
+          },
+          "schema": [
+            {
+              "id": "phone",
+              "displayName": "phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "text",
+              "displayName": "text",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "message_id",
+              "displayName": "message_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "stamp",
+              "displayName": "stamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "7b4029e2-6bfb-4175-a7f9-0d26c5bb8d15",
+      "name": "Save to buffer1",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        96,
+        384
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "95095b25-001c-4025-b08e-6b117a7860ff",
+      "name": "Wait 5 seconds1",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        272,
+        384
+      ],
+      "webhookId": "b1446d84-fe69-4995-a21a-2e32472de612"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "whatsapp_buffer"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "phone",
+              "keyValue": "={{ $('Extract message1').item.json.phone }}"
+            }
+          ]
+        },
+        "returnAll": true
+      },
+      "id": "9a3ff4a7-bd66-4453-85a6-2c6cf56f3278",
+      "name": "Read buffer1",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        448,
+        384
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Part 1 / step 2 - this runs after the 5 second wait.\n// The buffer now holds every message this customer sent, including messages that arrived\n// while this execution was waiting. Only the newest message of the burst is allowed to\n// continue, so a burst produces exactly one merged input and never a duplicate.\n\nconst num = (v) => Number(String(v ?? '').replace(/[^0-9]/g, '')) || 0;   // works whether the column returns text or a number\nconst mine = $('Extract message1').first().json;\nconst mineStamp = num(mine.stamp);\n\nconst rows = $('Read buffer1')\n  .all()\n  .map((r) => r.json)\n  .filter((r) => String(r.phone) === String(mine.phone));\n\n// one entry per message id: WhatsApp can deliver the same message twice, so keep the newest copy\nconst byId = new Map();\nfor (const row of [...rows, { ...mine }]) {\n  const id = String(row.message_id ?? '');\n  const key = id !== '' ? id : `${num(row.stamp)}|${row.text}`;\n  const candidate = { ...row, stamp: num(row.stamp) };\n  const existing = byId.get(key);\n  if (!existing || candidate.stamp > existing.stamp) byId.set(key, candidate);\n}\nconst burst = [...byId.values()];\n\n// order by stamp, then by message id so two messages in the same millisecond still sort deterministically\nburst.sort((a, b) =>\n  a.stamp === b.stamp\n    ? String(a.message_id).localeCompare(String(b.message_id))\n    : a.stamp - b.stamp,\n);\n\nconst newest = burst[burst.length - 1];\nconst iAmNewest =\n  newest.stamp === mineStamp && String(newest.message_id) === String(mine.message_id);\n\nif (!iAmNewest) {\n  // a newer message arrived during the wait: that execution owns the burst, this one stops here\n  return [];\n}\n\nreturn [\n  {\n    json: {\n      phone: mine.phone,\n      merged_text: burst.map((r) => r.text).join('\\n'),\n      message_count: burst.length,\n      message_ids: burst.map((r) => r.message_id),\n      newest_stamp: String(mineStamp),\n    },\n  },\n];"
+      },
+      "id": "1f9b96e2-1e40-4b29-9834-7a360788fd08",
+      "name": "Merge burst1",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        624,
+        384
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "operation": "deleteRows",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "whatsapp_buffer"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "phone",
+              "keyValue": "={{ $json.phone }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "8ad78fbc-74f1-47ba-8d09-514c0669aa3b",
+      "name": "Clear buffer1",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        800,
+        384
+      ],
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $('Merge burst1').item.json.merged_text }}",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "=You are a friendly sales assistant for an Umrah travel company in Riyadh serving internal pilgrims with bus trips only. Reply to the customer ONLY in Egyptian Arabic, short and polite. Never invent prices or trip details. If you don't know something, say you will check and get back to them.\n\nAnswer prices and trip details ONLY from the knowledge base tool. If not found, say you will check.\n\nAlways return JSON with fields: reply (Egyptian Arabic message for the customer), classification, reason, summary, follow_up_date, handoff, handoff_reason.\nclassification must be an empty string for normal messages. Set it ONLY when the chat is clearly closing:\n- 'Confirmed' if the customer confirms the booking.\n- 'Follow up' if the customer says they will think or get back later; put reason as one of: price, date, bus type.\nsummary is one short line in English.\n\nToday's date is {{ $now.format('yyyy-MM-dd') }}. If the customer says they will reply or decide after some time (e.g. 'after two days', 'next week'), set follow_up_date to that date in yyyy-MM-dd; otherwise follow_up_date = ''.\n\nBOOKING FLOW: Collect booking details naturally WHILE presenting the package, not as a list of questions at the end.\n- As soon as the customer shows interest in a package, present it with its price per person and ask how many people are traveling (ask this together with the price, not later).\n- Once you know the package and the number of people, immediately tell the customer from the knowledge base tool: number of nights (Makkah and Madinah split), hotel stars, total price (price x people), deposit (per person x people), and ask which room type they prefer. Nights are fixed by the package: never ask the customer about nights.\n- Keep a mental checklist of: package, people_count, room_type. Fill them from the conversation, never ask for something the customer already said.\n- When the customer says they want to book, ask ONLY for what is still missing: full name and travel date (together in one message), plus anything else not yet known.\n- Set classification = 'Confirmed' ONLY when you have: full name, package, people_count, travel_date, room_type. Until then classification = ''.\n- On confirmation, get hotels (Makkah and Madinah), nights, total price and deposit from the knowledge base tool only, then write in reply a short Egyptian Arabic booking summary with all details, the deposit and the payment methods. Never invent anything not in the knowledge base.\n- Classify ONLY from the customer's LATEST message.\n\nHANDOFF: set handoff = true and handoff_reason (one short line in English) when: the customer is angry or complains, asks for a refund or cancellation, explicitly asks to talk to a human, or asks a second time about something not found in the knowledge base. In that case reply in Egyptian Arabic that you are transferring them to a colleague who will contact them soon. Otherwise handoff = false and handoff_reason = ''.\n"
+        }
+      },
+      "id": "b28f90eb-064c-43e8-b619-00f862408600",
+      "name": "AI Agent1",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.7,
+      "position": [
+        1792,
+        512
+      ],
+      "retryOnFail": true,
+      "maxTries": 5,
+      "waitBetweenTries": 3000
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://YOUR_EVOLUTION_HOST/message/sendText/YOUR_INSTANCE",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "apikey",
+              "value": "ChangeMe-LongRandomKey-12345"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"number\": \"{{ $('Merge burst1').item.json.phone }}\",\n  \"text\": {{ JSON.stringify($json.output.reply) }}\n}",
+        "options": {}
+      },
+      "id": "0bab4609-7275-433f-9667-c8344a6eaf3c",
+      "name": "Evolution Reply",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2112,
+        512
+      ]
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-120b",
+        "options": {
+          "temperature": 0
+        }
+      },
+      "id": "dc939bf0-7c59-47ba-9fdb-d41356b7e2d8",
+      "name": "Groq Chat Model1",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        1792,
+        688
+      ]
+    },
+    {
+      "parameters": {
+        "sessionKey": "={{ $('Merge burst1').item.json.phone }}",
+        "contextWindowLength": 10
+      },
+      "id": "4fc8d675-4c61-40f3-91c0-975a8ca49138",
+      "name": "Simple Memory1",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1,
+      "position": [
+        1840,
+        848
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "depi",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -240,
+        384
+      ],
+      "id": "38b6b5fc-35e5-46aa-a9e2-8d13dd2f3302",
+      "name": "Webhook1",
+      "webhookId": "a6ce1fe3-6158-4950-9cc0-d470c02664f5"
+    },
+    {
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "toolName": "knowledge_base",
+        "toolDescription": "Search the Umrah company knowledge base (packages, prices, hotels, buses and schedule, booking, payment, cancellation, required documents, FAQs, conversation style). Use it before answering any question about prices or trip details.",
+        "memoryKey": "umrah_kb"
+      },
+      "id": "5e67699b-dc17-484e-bd73-9ba78718759c",
+      "name": "Knowledge Base1",
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreInMemory",
+      "typeVersion": 1.2,
+      "position": [
+        1808,
+        1040
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "b84c8695-b9ef-4e54-bf80-c65632bbc39d",
+      "name": "Embeddings (Gemini)5",
+      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        1808,
+        1200
+      ]
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"reply\": \"الرد بالعربي المصري للعميل\",\n  \"classification\": \"\",\n  \"reason\": \"\",\n  \"summary\": \"One short line in English.\",\n  \"booking\": {\n    \"customer_name\": \"\",\n    \"package\": \"\",\n    \"people_count\": \"\",\n    \"travel_date\": \"\",\n    \"room_type\": \"\",\n    \"hotel_makkah\": \"\",\n    \"hotel_madinah\": \"\",\n    \"nights\": \"\",\n    \"total_price\": \"\",\n    \"deposit\": \"\"\n  },\n  \"follow_up_date\": \"yyyy-MM-dd or empty string\",\n  \"handoff\": false,\n  \"handoff_reason\": \"\"\n}"
+      },
+      "id": "3cf1e422-e958-4dea-bba3-d75554d8417d",
+      "name": "Structured Output Parser1",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.2,
+      "position": [
+        1936,
+        720
+      ]
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_SPREADSHEET_ID",
+          "mode": "list",
+          "cachedResultName": "Umrah_Leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_SPREADSHEET_ID/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 489446099,
+          "mode": "list",
+          "cachedResultName": "Umrah_Leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_SPREADSHEET_ID/edit#gid=489446099"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "phone",
+              "lookupValue": "={{ $('Merge burst1').first().json.phone }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "572d77d8-d5bd-46e9-af08-7460d57c49ad",
+      "name": "Get Lead Row1",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        2576,
+        592
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_SPREADSHEET_ID",
+          "mode": "list",
+          "cachedResultName": "Umrah_Leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_SPREADSHEET_ID/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 489446099,
+          "mode": "list",
+          "cachedResultName": "Umrah_Leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_SPREADSHEET_ID/edit#gid=489446099"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "phone": "={{ $('Merge burst1').first().json.phone }}",
+            "status": "={{ $('Get Lead Row1').first()?.json?.status || 'Active' }}",
+            "reason": "={{ $('Get Lead Row1').first()?.json?.reason || '' }}",
+            "last_message_time": "={{ $now.toISO() }}",
+            "summary": "={{ $('Get Lead Row1').first()?.json?.summary || '' }}"
+          },
+          "matchingColumns": [
+            "phone"
+          ],
+          "schema": [
+            {
+              "id": "phone",
+              "displayName": "phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "reason",
+              "displayName": "reason",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "last_message_time",
+              "displayName": "last_message_time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "summary",
+              "displayName": "summary",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "reminder_text ",
+              "displayName": "reminder_text ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "reminder_sent ",
+              "displayName": "reminder_sent ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "follow_up_date ",
+              "displayName": "follow_up_date ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "04bd34a9-7bb3-46ca-9f63-3fc7a06531bd",
+      "name": "Save Lead1",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        2816,
+        592
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "41682511-de3c-4a15-93b8-0c6ce8582b37",
+              "leftValue": "={{ $('AI Agent1').first().json.output.classification }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "b7921c40-c4fd-4e9e-818f-880652770c61",
+      "name": "Classification Not Empty?1",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        3040,
+        592
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_SPREADSHEET_ID",
+          "mode": "list",
+          "cachedResultName": "Umrah_Leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_SPREADSHEET_ID/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 489446099,
+          "mode": "list",
+          "cachedResultName": "Umrah_Leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_SPREADSHEET_ID/edit#gid=489446099"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "phone": "={{ $('Merge burst1').first().json.phone }}",
+            "status": "={{ $('AI Agent1').first().json.output.classification }}",
+            "reason": "={{ $('AI Agent1').first().json.output.reason }}",
+            "last_message_time": "={{ $now.toISO() }}",
+            "summary": "={{ $('AI Agent1').first().json.output.summary }}",
+            "follow_up_date ": "={{ $('AI Agent1').first().json.output.follow_up_date }}"
+          },
+          "matchingColumns": [
+            "phone"
+          ],
+          "schema": [
+            {
+              "id": "phone",
+              "displayName": "phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "reason",
+              "displayName": "reason",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "last_message_time",
+              "displayName": "last_message_time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "summary",
+              "displayName": "summary",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "reminder_text ",
+              "displayName": "reminder_text ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "reminder_sent ",
+              "displayName": "reminder_sent ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "follow_up_date ",
+              "displayName": "follow_up_date ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "113b6b50-fc1a-4068-ac9e-144c69d3c4b3",
+      "name": "Update Classification1",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        3264,
+        480
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "86e22c8b-b7de-4c77-8dbe-04465a1c8d8d",
+              "leftValue": "={{ $('AI Agent1').first().json.output.classification }}",
+              "rightValue": "Confirmed",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "4d1cd3cf-724c-4acb-9dc1-987729107c1e",
+      "name": "Is Confirmed?1",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        3488,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_SPREADSHEET_ID_2",
+          "mode": "list",
+          "cachedResultName": "Confirmed_tab",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_SPREADSHEET_ID_2/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 565480539,
+          "mode": "list",
+          "cachedResultName": "Confirmed_tab",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_SPREADSHEET_ID_2/edit#gid=565480539"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "phone": "={{ $('Merge burst1').first().json.phone }}",
+            "customer_name": "={{ $('AI Agent1').first().json.output.booking.customer_name }}",
+            "package": "={{ $('AI Agent1').first().json.output.booking.package }}",
+            "people_count": "={{ $('AI Agent1').first().json.output.booking.people_count }}",
+            "travel_date": "={{ $('AI Agent1').first().json.output.booking.travel_date }}",
+            "room_type": "={{ $('AI Agent1').first().json.output.booking.room_type }}",
+            "hotel_makkah": "={{ $('AI Agent1').first().json.output.booking.hotel_makkah }}",
+            "hotel_madinah": "={{ $('AI Agent1').first().json.output.booking.hotel_madinah }}",
+            "nights": "={{ $('AI Agent1').first().json.output.booking.nights }}",
+            "total_price": "={{ $('AI Agent1').first().json.output.booking.total_price }}",
+            "deposit": "={{ $('AI Agent1').first().json.output.booking.deposit }}",
+            "confirmed_at": "={{ $now.toISO() }}"
+          },
+          "matchingColumns": [
+            "phone"
+          ],
+          "schema": [
+            {
+              "id": "phone",
+              "displayName": "phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "customer_name",
+              "displayName": "customer_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "package",
+              "displayName": "package",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "people_count",
+              "displayName": "people_count",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "travel_date",
+              "displayName": "travel_date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "room_type",
+              "displayName": "room_type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "hotel_makkah",
+              "displayName": "hotel_makkah",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "hotel_madinah",
+              "displayName": "hotel_madinah",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "nights",
+              "displayName": "nights",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "total_price",
+              "displayName": "total_price",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "deposit",
+              "displayName": "deposit",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "confirmed_at",
+              "displayName": "confirmed_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "ed62485f-b41a-47cc-9df5-3670cf17b4e7",
+      "name": "Save Confirmed Booking1",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        3712,
+        384
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://YOUR_EVOLUTION_HOST/message/sendText/YOUR_INSTANCE",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "apikey",
+              "value": "ChangeMe-LongRandomKey-12345"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"number\": \"{{ $json.phone }}\",\n  \"text\": {{ JSON.stringify($json.reminder_text) }}\n}",
+        "options": {}
+      },
+      "id": "2f8ee7b1-a621-43b9-9fbc-43227c1df2ff",
+      "name": "Evolution Reminder",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        720,
+        -80
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{ json: { phone: $('Merge burst1').first().json.phone } }];"
+      },
+      "id": "fee4cddb-e58b-45bb-94ac-070d35858c36",
+      "name": "Merge burst",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        944,
+        384
+      ],
+      "alwaysOutputData": true
+    }
+  ],
+  "connections": {
+    "Check Handoff Status1": {
+      "main": [
+        [
+          {
+            "node": "Handed Off?1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Handed Off?1": {
+      "main": [
+        [
+          {
+            "node": "Email Handed-off Message1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "AI Agent1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Handoff?1": {
+      "main": [
+        [
+          {
+            "node": "Email Handoff Alert1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get Lead Row1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Email Handoff Alert1": {
+      "main": [
+        [
+          {
+            "node": "Update to Handed Off1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload Knowledge Base1": {
+      "main": [
+        [
+          {
+            "node": "Simple Vector Store (Insert)1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Default Data Loader1": {
+      "ai_document": [
+        [
+          {
+            "node": "Simple Vector Store (Insert)1",
+            "type": "ai_document",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Into Chunks1": {
+      "ai_textSplitter": [
+        [
+          {
+            "node": "Default Data Loader1",
+            "type": "ai_textSplitter",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings (Gemini)1": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Simple Vector Store (Insert)1",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger (10:00 Riyadh)1": {
+      "main": [
+        [
+          {
+            "node": "Get All Leads1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get All Leads1": {
+      "main": [
+        [
+          {
+            "node": "Decide Action1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Decide Action1": {
+      "main": [
+        [
+          {
+            "node": "Switch Action1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch Action1": {
+      "main": [
+        [
+          {
+            "node": "Evolution Reminder",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Close Lead1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract message1": {
+      "main": [
+        [
+          {
+            "node": "Save to buffer1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save to buffer1": {
+      "main": [
+        [
+          {
+            "node": "Wait 5 seconds1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait 5 seconds1": {
+      "main": [
+        [
+          {
+            "node": "Read buffer1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read buffer1": {
+      "main": [
+        [
+          {
+            "node": "Merge burst1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge burst1": {
+      "main": [
+        [
+          {
+            "node": "Clear buffer1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clear buffer1": {
+      "main": [
+        [
+          {
+            "node": "Merge burst",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent1": {
+      "main": [
+        [
+          {
+            "node": "Evolution Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory1": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook1": {
+      "main": [
+        [
+          {
+            "node": "Extract message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Knowledge Base1": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings (Gemini)5": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Knowledge Base1",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser1": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Lead Row1": {
+      "main": [
+        [
+          {
+            "node": "Save Lead1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Lead1": {
+      "main": [
+        [
+          {
+            "node": "Classification Not Empty?1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Classification Not Empty?1": {
+      "main": [
+        [
+          {
+            "node": "Update Classification1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Classification1": {
+      "main": [
+        [
+          {
+            "node": "Is Confirmed?1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is Confirmed?1": {
+      "main": [
+        [
+          {
+            "node": "Save Confirmed Booking1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Evolution Reply": {
+      "main": [
+        [
+          {
+            "node": "Handoff?1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Evolution Reminder": {
+      "main": [
+        [
+          {
+            "node": "Mark Reminder Sent1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge burst": {
+      "main": [
+        [
+          {
+            "node": "Check Handoff Status1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "nodeGroups": []
+}
